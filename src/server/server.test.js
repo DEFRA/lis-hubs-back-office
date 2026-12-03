@@ -214,10 +214,22 @@ describe('#backOfficeServer', () => {
     expect(response.payload).not.toContain('govuk-cookie-banner')
     expect(response.payload).toContain('Page not found')
     expect(response.payload).toContain(
-      'If you typed the web address, check it is correct.'
+      'Sorry, we could not find the page you were looking for.'
+    )
+    expect(response.payload).toContain(
+      '<a class="govuk-link" href="/">Home page</a>'
+    )
+    expect(response.payload).toContain(
+      '<a class="govuk-link" href="/">Get started</a>'
+    )
+    expect(response.payload).toContain(
+      '<a class="govuk-link" href="https://www.gov.uk/">GOV.UK</a>'
     )
     expect(response.payload).toContain(
       'href="https://www.gov.uk/government/organisations/british-cattle-movement-service"'
+    )
+    expect(response.payload).not.toContain(
+      'If you typed the web address, check it is correct.'
     )
   })
 
