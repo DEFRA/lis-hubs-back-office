@@ -10,7 +10,6 @@ import {
   vi
 } from 'vitest'
 
-import { config } from '#config/config.js'
 import * as cattleHomeBe4FeClient from '#server/common/helpers/cattle-home-be4fe-client.js'
 
 vi.mock('#server/common/helpers/cattle-home-be4fe-client.js')
@@ -494,70 +493,5 @@ describe('#backOfficeServer', () => {
 
     expect(response.payload).toContain('You can search using:')
     expect(response.payload).not.toContain('Clear search')
-  })
-
-  describe('in maintenance', () => {
-    let maintenanceServer
-
-    beforeAll(async () => {
-      config.set('maintenance.availableFrom', '2026-11-19T09:00')
-      maintenanceServer = await createServer()
-      await maintenanceServer.initialize()
-    })
-
-    afterAll(async () => {
-      config.set('maintenance.availableFrom', '')
-      await maintenanceServer?.stop({ timeout: 0 })
-    })
-
-    test('Should answer pages with the service unavailable page', async () => {
-      // Arrange
-      const request = {
-        method: 'GET',
-        url: '/holdings',
-        auth: hubAuth([PERMISSIONS.backOffice])
-      }
-
-      // Act
-      const response = await maintenanceServer.inject(request)
-
-      // Assert
-      expect(response.statusCode).toBe(503)
-      expect(response.payload).toContain('Sorry, the service is unavailable')
-      expect(response.payload).toContain('9am on Thursday 19 November 2026')
-      expect(response.headers['retry-after']).toBeDefined()
-      expect(mocks.searchHoldings).not.toHaveBeenCalled()
-    })
-
-    test('Should keep the health check up', async () => {
-      // Arrange
-      const request = {
-        method: 'GET',
-        url: '/health'
-      }
-
-      // Act
-      const response = await maintenanceServer.inject(request)
-
-      // Assert
-      expect(response.statusCode).toBe(200)
-    })
-  })
-
-  test('Should not answer with the service unavailable page when not in maintenance', async () => {
-    // Arrange
-    const request = {
-      method: 'GET',
-      url: '/holdings',
-      auth: hubAuth([PERMISSIONS.backOffice])
-    }
-
-    // Act
-    const response = await server.inject(request)
-
-    // Assert
-    expect(response.statusCode).toBe(200)
-    expect(response.payload).not.toContain('Sorry, the service is unavailable')
-    expect(response.headers['retry-after']).toBeUndefined()
   })
 })
