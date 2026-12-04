@@ -122,6 +122,7 @@ export async function createServer() {
     sessionCache,
     nunjucksConfig,
     createMaintenancePlugin({
+      enabled: config.get('maintenance.enabled'),
       availableFrom: config.get('maintenance.availableFrom'),
       healthPath: '/health',
       assetPath: config.get('assetPath')
