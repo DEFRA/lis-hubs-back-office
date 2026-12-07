@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@defra/lis-hubs-infra-access": "^0.48.0",
-    "@defra/lis-hubs-infra-core": "^0.37.7",
+    "@defra/lis-hubs-infra-core": "^0.38.0",
     "@defra/lis-hubs-infra-registry": "^0.15.7",
     "@defra/lis-infra-ui-services": "^0.59.0",
     "@hapi/boom": "10.0.1",
@@ -47,7 +47,7 @@
     "joi": "18.3.2"
   },
   "devDependencies": {
-    "@defra/lis-infra-eslint-config": "^0.19.7",
+    "@defra/lis-infra-eslint-config": "^0.19.8",
     "@vitest/coverage-istanbul": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.16.0",
