@@ -66,17 +66,13 @@ const nunjucksConfig = createNunjucksConfig({
 const essentialCookies = [
   {
     name: sessionCookieName,
-    // LRS-1000 Keeps you signed in as you move between pages
-    purpose: copy('LRS-1000'),
-    // LRS-1001 After 4 hours, or when you sign out
-    expires: copy('LRS-1001')
+    purpose: 'Keeps you signed in as you move between pages',
+    expires: 'After 4 hours, or when you sign out'
   },
   {
     name: 'cookies_policy',
-    // LRS-1002 Saves your cookie consent settings
-    purpose: copy('LRS-1002'),
-    // LRS-1003 After 1 year
-    expires: copy('LRS-1003')
+    purpose: 'Saves your cookie consent settings',
+    expires: 'After 1 year'
   }
 ]
 

@@ -61,14 +61,15 @@ export const holdingsController = {
 }
 
 function buildPageTitle({ search, total, page, pageCount }) {
-  // LRS-1020 Page {page} of {pages}
   const position =
-    pageCount > 1 ? `${copy('LRS-1020', { page, pages: pageCount })} - ` : ''
-  // LRS-1019 {total, plural, one {{total} result} other {{total} results}} for...
-  const results = search ? `${copy('LRS-1019', { total, search })} - ` : ''
+    pageCount > 1
+      ? `${copy('backOffice.title.page', { page, pages: pageCount })} - `
+      : ''
+  const results = search
+    ? `${copy('backOffice.title.searchResults', { total, search })} - `
+    : ''
 
-  // LRS-1004 Find a holding
-  return `${position}${results}${copy('LRS-1004')}`
+  return `${position}${results}${copy('backOffice.title.findHolding')}`
 }
 
 async function findPage({ search, page }) {
@@ -108,8 +109,6 @@ function toRow({ cph, address, active }) {
     cph,
     href: getMountPath('cattle-home', 'holding', { cph }),
     location: (address ?? []).filter(Boolean).join(', '),
-    // LRS-1021 Active
-    // LRS-1022 Inactive
-    status: active === false ? copy('LRS-1022') : copy('LRS-1021')
+    status: active === false ? 'Inactive' : 'Active'
   }
 }
