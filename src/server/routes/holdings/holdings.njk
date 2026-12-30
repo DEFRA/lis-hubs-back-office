@@ -1,3 +1,18 @@
+{# LRS-1004 Find a holding
+   LRS-1005 Enter a CPH number, holding name, postcode or herd mark
+   LRS-1006 Search
+   LRS-1007 You can search using:
+   LRS-1008 CPH number, for example 12/345/0001
+   LRS-1009 holding name, for example Oakfield Farm
+   LRS-1010 herd mark, for example UK 123456
+   LRS-1011 town or county, for example Cumbria
+   LRS-1012 postcode, for example SY4 1AB
+   LRS-1013 {total, plural, one {<strong>{total}</strong> holding matches} other...
+   LRS-1014 Clear search
+   LRS-1015 Holdings search results
+   LRS-1016 CPH
+   LRS-1017 Location
+   LRS-1018 Status #}
 {% extends 'layouts/page.njk' %}
 
 {% from "sortable-paginated-table/macro.njk" import sortablePaginatedTable %}
@@ -5,10 +20,10 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Find a holding</h1>
+      <h1 class="govuk-heading-l">{{ copy('LRS-1004') }}</h1>
 
       <div class="govuk-form-group">
-        <label class="govuk-label" for="search-holdings">Enter a CPH number, holding name, postcode or herd mark</label>
+        <label class="govuk-label" for="search-holdings">{{ copy('LRS-1005') }}</label>
 
         <form method="GET" class="lis-search-form">
           <div class="lis-search-form__wrapper">
@@ -25,7 +40,7 @@
                   <circle cx="12.0161" cy="11.0161" r="8.51613" stroke="currentColor" stroke-width="3"></circle>
                   <line x1="17.8668" y1="17.3587" x2="26.4475" y2="25.9393" stroke="currentColor" stroke-width="3"></line>
                 </svg>
-                <span class="govuk-visually-hidden">Search</span>
+                <span class="govuk-visually-hidden">{{ copy('LRS-1006') }}</span>
               </button>
             </div>
           </div>
@@ -33,17 +48,17 @@
       </div>
 
       {% if not searched %}
-        <p class="govuk-body">You can search using:</p>
+        <p class="govuk-body">{{ copy('LRS-1007') }}</p>
         <ul class="govuk-list govuk-list--bullet">
-          <li>CPH number, for example 12/345/0001</li>
-          <li>holding name, for example Oakfield Farm</li>
-          <li>herd mark, for example UK 123456</li>
-          <li>town or county, for example Cumbria</li>
-          <li>postcode, for example SY4 1AB</li>
+          <li>{{ copy('LRS-1008') }}</li>
+          <li>{{ copy('LRS-1009') }}</li>
+          <li>{{ copy('LRS-1010') }}</li>
+          <li>{{ copy('LRS-1011') }}</li>
+          <li>{{ copy('LRS-1012') }}</li>
         </ul>
       {% else %}
-        <h2 class="govuk-body govuk-!-text-break-word"><strong>{{ total }}</strong> {% if total == 1 %}holding matches{% else %}holdings match{% endif %} ‘{{ search }}’</h2>
-        <p class="govuk-body"><a class="govuk-link" href="/holdings">Clear search</a></p>
+        <h2 class="govuk-body govuk-!-text-break-word">{{ copy('LRS-1013', { total: total, search: search }) }}</h2>
+        <p class="govuk-body"><a class="govuk-link" href="/holdings">{{ copy('LRS-1014') }}</a></p>
       {% endif %}
     </div>
   </div>
@@ -62,11 +77,11 @@
     {%- endfor -%}
 
     {{ sortablePaginatedTable({
-      caption: "Holdings search results",
+      caption: copy('LRS-1015'),
       columns: [
-        { text: "CPH" },
-        { text: "Location" },
-        { text: "Status" }
+        { text: copy('LRS-1016') },
+        { text: copy('LRS-1017') },
+        { text: copy('LRS-1018') }
       ],
       rows: rows,
       firstCellIsHeader: true,

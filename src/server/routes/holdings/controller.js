@@ -3,6 +3,7 @@
 import { getMountPath } from '@defra/lis-hubs-infra-registry'
 import Joi from 'joi'
 
+import { copy } from '#server/copy/index.js'
 import { PAGE_SIZE, searchHoldings } from '#server/services/holdings.js'
 
 const badRequest = 400
@@ -60,12 +61,14 @@ export const holdingsController = {
 }
 
 function buildPageTitle({ search, total, page, pageCount }) {
-  const resultsNoun = total === 1 ? 'result' : 'results'
-  const title = search
-    ? `${total} ${resultsNoun} for ‘${search}’ - Find a holding`
-    : 'Find a holding'
+  // LRS-1020 Page {page} of {pages}
+  const position =
+    pageCount > 1 ? `${copy('LRS-1020', { page, pages: pageCount })} - ` : ''
+  // LRS-1019 {total, plural, one {{total} result} other {{total} results}} for...
+  const results = search ? `${copy('LRS-1019', { total, search })} - ` : ''
 
-  return pageCount > 1 ? `Page ${page} of ${pageCount} - ${title}` : title
+  // LRS-1004 Find a holding
+  return `${position}${results}${copy('LRS-1004')}`
 }
 
 async function findPage({ search, page }) {
@@ -105,6 +108,8 @@ function toRow({ cph, address, active }) {
     cph,
     href: getMountPath('cattle-home', 'holding', { cph }),
     location: (address ?? []).filter(Boolean).join(', '),
-    status: active === false ? 'Inactive' : 'Active'
+    // LRS-1021 Active
+    // LRS-1022 Inactive
+    status: active === false ? copy('LRS-1022') : copy('LRS-1021')
   }
 }

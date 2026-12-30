@@ -194,6 +194,23 @@ describe('#backOfficeServer', () => {
     )
   })
 
+  test('Should list the essential cookies on the cookies page', async () => {
+    // Act
+    const response = await server.inject({
+      method: 'GET',
+      url: '/cookies'
+    })
+
+    // Assert
+    expect(response.statusCode).toBe(200)
+    expect(response.payload).toContain(
+      'Keeps you signed in as you move between pages'
+    )
+    expect(response.payload).toContain('After 4 hours, or when you sign out')
+    expect(response.payload).toContain('Saves your cookie consent settings')
+    expect(response.payload).toContain('After 1 year')
+  })
+
   test('Should render the page not found page for an unknown path', async () => {
     // Arrange
     const request = {
@@ -299,9 +316,18 @@ describe('#backOfficeServer', () => {
       '<b>x</b>',
       0,
       '<h2 class="govuk-body govuk-!-text-break-word"><strong>0</strong> holdings match ‘&lt;b&gt;x&lt;/b&gt;’</h2>'
+    ],
+    ['x', 0, '<strong>0</strong> holdings match ‘x’</h2>'],
+    ['x', 1, '<strong>1</strong> holding matches ‘x’</h2>'],
+    ['x', 2, '<strong>2</strong> holdings match ‘x’</h2>'],
+    ['x', 1234, '<strong>1234</strong> holdings match ‘x’</h2>'],
+    [
+      '<script>alert(1)</script>',
+      0,
+      '<strong>0</strong> holdings match ‘&lt;script&gt;alert(1)&lt;/script&gt;’</h2>'
     ]
   ])(
-    'Should render the match count for %s',
+    'Should render the match count for %s with %i matches',
     async (search, total, expected) => {
       mocks.searchHoldings.mockResolvedValueOnce(
         holdingsPage(total ? ['22/001/0001'] : [], total)
