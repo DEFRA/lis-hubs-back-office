@@ -282,6 +282,25 @@ describe('holdingsController', () => {
     )
   })
 
+  test('puts the page position before the results in the page title', async () => {
+    // Arrange
+    const h = { view: vi.fn() }
+    mocks.searchHoldings.mockResolvedValueOnce(
+      envelope([], { totalCount: 51, page: 2 })
+    )
+
+    // Act
+    await holdingsController.handler({ query: { search: 'x', page: 2 } }, h)
+
+    // Assert
+    expect(h.view).toHaveBeenCalledWith(
+      'holdings/holdings',
+      expect.objectContaining({
+        pageTitle: 'Page 2 of 3 - 51 results for ‘x’ - Find a holding'
+      })
+    )
+  })
+
   test('clamps a page beyond the last page to the last page', async () => {
     // Arrange
     const h = { view: vi.fn() }

@@ -5,10 +5,10 @@
 {% block content %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Find a holding</h1>
+      <h1 class="govuk-heading-l">{{ copy('backOffice.title.findHolding') }}</h1>
 
       <div class="govuk-form-group">
-        <label class="govuk-label" for="search-holdings">Enter a CPH number, holding name, postcode or herd mark</label>
+        <label class="govuk-label" for="search-holdings">{{ copy('backOffice.label.search') }}</label>
 
         <form method="GET" class="lis-search-form">
           <div class="lis-search-form__wrapper">
@@ -33,16 +33,16 @@
       </div>
 
       {% if not searched %}
-        <p class="govuk-body">You can search using:</p>
+        <p class="govuk-body">{{ copy('backOffice.body.searchUsing') }}</p>
         <ul class="govuk-list govuk-list--bullet">
-          <li>CPH number, for example 12/345/0001</li>
-          <li>holding name, for example Oakfield Farm</li>
-          <li>herd mark, for example UK 123456</li>
-          <li>town or county, for example Cumbria</li>
-          <li>postcode, for example SY4 1AB</li>
+          <li>{{ copy('backOffice.body.searchUsingCph') }}</li>
+          <li>{{ copy('backOffice.body.searchUsingHoldingName') }}</li>
+          <li>{{ copy('backOffice.body.searchUsingHerdMark') }}</li>
+          <li>{{ copy('backOffice.body.searchUsingTownOrCounty') }}</li>
+          <li>{{ copy('backOffice.body.searchUsingPostcode') }}</li>
         </ul>
       {% else %}
-        <h2 class="govuk-body govuk-!-text-break-word"><strong>{{ total }}</strong> {% if total == 1 %}holding matches{% else %}holdings match{% endif %} ‘{{ search }}’</h2>
+        <h2 class="govuk-body govuk-!-text-break-word">{{ copy('backOffice.body.searchMatches', { total: total, search: search }) }}</h2>
         <p class="govuk-body"><a class="govuk-link" href="/holdings">Clear search</a></p>
       {% endif %}
     </div>

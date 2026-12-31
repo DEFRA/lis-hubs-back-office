@@ -3,6 +3,7 @@
 import { getMountPath } from '@defra/lis-hubs-infra-registry'
 import Joi from 'joi'
 
+import { copy } from '#server/copy/index.js'
 import { PAGE_SIZE, searchHoldings } from '#server/services/holdings.js'
 
 const badRequest = 400
@@ -60,12 +61,15 @@ export const holdingsController = {
 }
 
 function buildPageTitle({ search, total, page, pageCount }) {
-  const resultsNoun = total === 1 ? 'result' : 'results'
-  const title = search
-    ? `${total} ${resultsNoun} for ‘${search}’ - Find a holding`
-    : 'Find a holding'
+  const position =
+    pageCount > 1
+      ? `${copy('backOffice.title.page', { page, pages: pageCount })} - `
+      : ''
+  const results = search
+    ? `${copy('backOffice.title.searchResults', { total, search })} - `
+    : ''
 
-  return pageCount > 1 ? `Page ${page} of ${pageCount} - ${title}` : title
+  return `${position}${results}${copy('backOffice.title.findHolding')}`
 }
 
 async function findPage({ search, page }) {
